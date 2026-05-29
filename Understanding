@@ -1,0 +1,87 @@
+imagine if you are the ceo of a cab company.
+you have around 1000 drivers, if you already knew at a particular at a particular place how many bookings would have been done then it would be easy for you to send the drivers at that particular spot at that particular time.
+from this : 1. driver reaches the correct place, 2. customer gets the cab earlier, 3. increases the demand, thus growth of the company happens.
+so this is what we call demand prediction.
+
+
+
+so to start with what is demand?
+how many people are using the service.
+
+time | area  | demand
+8pm -> mall -> high
+9am -> mall -> low
+
+baiscally the demand part is what the model is going to predict.
+
+
+
+What Machine learning do in this?
+it basically takes the historical data and understands it and makes predictions for the future.
+
+
+
+what we have in our training data set:
+Index, geohash, day, timestamp, demand, RoadType, NumberofLanes, LargeVehicles, Landmarks, Temperature, Weather
+are the coloumns present in the train.csv file
+
+1. geohash: code of the location
+	if the data contains information about Area A,B. but the testing file has area C then it would disturb the prediction, so geohash is converted into longitude and latitude.
+	for example: 
+		Area A 
+		latitude = 19.07
+		longitude = 72.87
+		
+		Area C
+		latitude = 19.54
+		longitude = 71.87	
+	checks the both values if its nearby locations then the demand also would might be the same, thus based on this it predicts the demand of "Area C" based on "Area A".
+
+
+2. timestamp: Machine doesn't understand text it understands numbers.
+	total minutes = (hours * 60) + minutes
+	ex: a] 12:00 am  =  00:00
+		therefore, 
+		total minutes = 0
+	    b] 8:00 am  =  08:00
+		therefore, 
+		total minutes = (8*60)+0 = 480 minutes
+	    c] 1:00 pm  =  13:00
+		therefore, 
+		total minutes = (13*60)+0 = 780 minutes
+
+
+
+What is feature engineering?
+human brains understand the data just by seeing it for ex: 8pm -> mall -> sunny day -> high, 6pm -> mall -> rainy day -> medium. humans understand by seing that it was a rainy day and evening time so
+the demand was not that high, but the machine can't easily observe this so we use feature engineering, more data is created using the data. morning_avg: to tell if overall morning demand was high or not, morning_max: what was the peak it reached during the morning, morning_last_demand: what was the last demand noted (high or low). now after this the machine has enough data to understand the trends and predict the future demands.
+
+
+
+Algorithms: 
+first understand decision tree:
+tree is created based on various factors to find decision.
+	 time<12 
+	   |
+	|      |
+       YES     NO
+	|   	|
+      high 	low
+     demand	demand
+this is one decision tree, 
+but one tree can't make final decision, it can overfit the decision.
+
+regression means predicting continous values.
+Random forest regression: combination of multiple decision trees.
+
+Now for the first model prediction we used :
+XGBoost
+LightGBM
+CatBoost
+
+
+
+
+
+
+
